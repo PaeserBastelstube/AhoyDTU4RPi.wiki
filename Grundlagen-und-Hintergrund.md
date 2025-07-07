@@ -1,6 +1,3 @@
-
-![AhoyDTU_1](https://github.com/user-attachments/assets/eca04384-6a38-4c77-af40-983d2872955d)
-![AhoyDTU_1](https://github.com/user-attachments/assets/406284cc-d950-4391-ae5e-2093149438f3)
 Nach dem Aufbau eines Balkonkraftwerks interessieren sich viele Anwender*innen für deren Leistungs- und Betriebsdaten. Zum Auslesen der Daten eines Wechselrichters kann eine Datenübertragungseinheiten (DTU) des Herstellers Hoymiles verwendet werden. Diese DTU sendet alle Daten an die Cloud des Herstellers, die dann bequem via Smartphone, Tablett oder Heimcomputer abgefragt werden können.
 
 Wer seine Daten nicht an die Hoymiles-Cloud senden möchte, kann alternativ die AhoyDTU aus dem Projekt `ahoy (lumapu)` einsetzen. Diese AhoyDTU wird von einer Interessengemeinschaft freier Softwareentwickler programmiert. Die Daten bleiben somit in der Hoheit des Betreibers, also uns selbst.
@@ -21,3 +18,5 @@ Wie oben beschrieben, werden für diese Aufgaben IT-basierte Werkzeuge genutzt. 
 ## Gruppierung der IT-Komponenten
 Die einzelnen Tools werden zu IT-Komponenten gruppiert und diese Gruppen müssen miteinander kommunizieren. Das Wissen um diese Kommunikation hilft beim strukturierten Aufbau, der Installation, bei der Konfiguration und beim Betrieb. In diesem Projekt geht es um eine AhoyDTU zum Auslesen eines oder mehrer Wechselrichters der Fa. Hoymiles, der Präsentation auf einer Web-Seite und der Datenspeicherung, sowie der Auswertung in einer Volkszähler-Instanz.
 Das folgende Bild zeigt die Gruppen von IT Komponenten, welche Rund um ein Balkonkraftwerk mit einem Wechselrichter der Fa. Hoymiles verwendet werden.
+
+![AhoyDTU_1](https://github.com/user-attachments/assets/406284cc-d950-4391-ae5e-2093149438f3)
