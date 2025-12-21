@@ -137,3 +137,41 @@ tail -f /tmp/AhoyDTU_<DTU-Name>.log &
 Nach der Behebung aller Fehler ist der Start über einen Systemprozess sinnvoll.
 Die notwendigen Templates sind vorbereitet und werden bei der Konfiguration über die Web-Oberfläche verwendet!
 
+### Einbinden der AhoyDTU-Konfiguration in den NGINX-WebServer-Dienst
+Zum Anzeigen der Betriebsdaten der Hoymiles Wechselrichter mit Hilfe der AhoyDTU müssen die vorvorbereiteten Konfigurationen im Betriebssystem eingebunden werden.
+
+| File Path |  description |
+| --------- |  ----------- |
+|/home/AhoyDTU/etc/nginx/AhoyDTU        | für den NGINX-WebServer-Dienst |
+|/home/AhoyDTU/etc/php-fpm/AhoyDTU.conf | für den PHP-FastCGI-Dienst     |
+
+Vor der Einbindung der WebServer-Konfiguration muss die vorhandene „default-Configuration“ entfernt werden.
+Die folgenden Schritte sind hierbei hilfreich, ggf. müssen die Pfade angepasst werden.
+```code
+sudo rm /etc/nginx/sites-enabled/default
+cd /home/AhoyDTU
+sudo ln -fs $(pwd)/etc/php-fpm/AhoyDTU.conf /etc/php/8.2/fpm/pool.d/AhoyDTU.conf
+sudo ln -fs $(pwd)/etc/nginx/AhoyDTU /etc/nginx/sites-enabled/AhoyDTU
+```
+
+### Test und Neustart der NGINX WebServer Konfiguration
+Nach dem Einbinden der Konfiguration muss die NGINX-Konfiguration getestet werden.
+```code
+sudo nginx -t
+```
+
+Falls keine Fehler vorliegen muss der NGINX-Systemdienst neu gestartet werden:
+```code
+sudo systemctl restart nginx
+```
+Nach dem erfolgreichen Test und Neustart des NGINX WebServers wird die AhoyDTU über einen Browser aufgerufen.
+```code
+http://rpi-2b.fritz.box/
+```
+
+### Fehlersuche
+Falls wider Erwarten doch einen Fehler in der Konfiguration vermutet wird, hilft ein Blick in die LOG-Dateien:
+```code
+tail /var/log/nginx/access.log /var/log/nginx/error.log
+```
+
